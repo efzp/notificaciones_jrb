@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-11-06",
+  "implementacion": "cola SQL transaccional, despacho Durable y actividad compartida",
+  "publicadores_conectados": [
+    "ConsolidarSabana",
+    "OrquestarCargaCanopusV2",
+    "OrquestarActualizacionTercerosV2"
+  ],
+  "actividad_generadora": "ActualizarNotificacionesEsperadas",
+  "orquestadores_originales_conservados": true,
+  "mismo_task_hub": true,
+  "cambios_en_endpoints_o_cuerpos_powerautomate": false,
+  "nuevos_recursos_azure_necesarios": false,
+  "migracion_necesaria": "sql/17_automatizacion_esperadas.sql",
+  "activacion": "NOTIF_AUTOMATION_ENABLED=1",
+  "suite_local": {
+    "total": 157,
+    "aprobadas": 130,
+    "omitidas_sql_opt_in": 27,
+    "fallidas": 0
+  },
+  "suite_sql_automatizacion": {
+    "aprobadas": 7,
+    "duracion_segundos": 49.480,
+    "compilacion_triggers_reales_transaccion_breve": true,
+    "pruebas_publicaciones_con_tablas_ficticias": true,
+    "nuevos_avisos_durante_generacion_preservados": true,
+    "generacion_y_confirmacion_atomicas": true,
+    "generacion_canopus_acotada_validada": true,
+    "reintentos_y_reservas_vencidas_validados": true,
+    "espera_del_refresco_del_maestro_validada": true,
+    "agrupacion_cargas_canopus_validada": true,
+    "fuentes_y_conteos_originales_preservados": true,
+    "transacciones_revertidas": true
+  },
+  "permisos_control_bajo_usuario_sql_function": true,
+  "usuario_sql_probado": "func-jrb-sabana-dev-uami",
+  "limites": {
+    "despliegue_realizado": false,
+    "commit_o_push_realizados": false,
+    "sql17_aplicado_permanentemente": false,
+    "configuracion_azure_modificada": false,
+    "automatizacion_probada_en_host_azure": false
+  }
+}

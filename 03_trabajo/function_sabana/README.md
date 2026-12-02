@@ -1,5 +1,7 @@
 # Procesamiento de auditorias de notificaciones JRB
 
+La [generacion de notificaciones esperadas](NOTIFICACIONES_ESPERADAS.md) se automatiza desde las publicaciones de consolidado, Canopus y maestro mediante una [cola transaccional y actividades Durable](NOTIFICACIONES_AUTOMATIZACION.md). Requiere instalar SQL 16/17 y activar NOTIF_AUTOMATION_ENABLED; los flujos Power Automate conservan sus endpoints.
+
 La migracion y carga reproducible del catalogo de entidades y correos se documenta en [TERCEROS_CARGA.md](TERCEROS_CARGA.md). Excluye pacientes, conserva JNC como referencia posterior y ofrece simulacion, instantaneas con SHA-256 y carga transaccional idempotente. La [actualizacion asincrona](TERCEROS_AUTOMATIZACION.md) incorpora avisos HTTP, agrupacion, reservas, reintentos y recuperacion diaria; requiere preparar SQL, permisos, configuracion y desplegar el codigo.
 
 La reevaluacion `terceros-v2` incorpora agrupacion por expresiones regulares y proximidad (umbral 95/100, margen minimo 5), con equivalencias auditables por publicacion. Conserva los IDs originales y deja las propuestas ambiguas para revision. Los resultados de verificacion estan en [VALIDACION_TERCEROS_PROXIMIDAD.json](VALIDACION_TERCEROS_PROXIMIDAD.json).
@@ -190,7 +192,7 @@ Se adquiere un bloqueo transaccional por archivo mediante `sys.sp_getapplock`. L
 
 La conexión física se cierra al terminar y se desactiva el pooling ODBC para permitir la pausa de SQL serverless. La Function no asigna su identidad a `db_owner`, no modifica el esquema y no cambia el firewall. Las notificaciones del Excel son declaraciones; esta fase no acredita envío, entrega ni lectura de correos PST.
 
-El endpoint es síncrono para el piloto de un archivo por solicitud. No hay trabajo de fondo que continúe después de devolver éxito. Medir el piloto incluyendo la reanudación de SQL serverless. Si el volumen o el conector no permiten completar la operación dentro del tiempo HTTP disponible, convertir el ingreso en un trabajo asíncrono con una cola y un endpoint de estado antes de ampliar la carga; aumentar solo `functionTimeout` no elimina los límites HTTP.
+El endpoint de consolidacion espera a publicar el archivo antes de devolver 200. Con NOTIF_AUTOMATION_ENABLED=1, programa ademas la generacion de esperadas en segundo plano; ese trabajo tiene seguimiento separado en notif.actualizacion. Medir el piloto incluyendo la reanudacion de SQL serverless. Para archivos que excedan el plazo HTTP, el ingreso del consolidado requiere su propia estrategia asincrona; la automatizacion de esperadas no amplia ese limite.
 
 ## Respuestas
 

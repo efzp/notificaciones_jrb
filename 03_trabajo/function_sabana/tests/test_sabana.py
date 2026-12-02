@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import base64
+import asyncio
 import hashlib
 import json
+import os
 import time
 import unittest
 from dataclasses import replace
@@ -341,6 +343,10 @@ class HttpTests(unittest.TestCase):
         return self.func.HttpRequest(method="POST", url="https://test.invalid/api/consolidar-sabana",
                                      body=json.dumps(document).encode("utf-8"))
 
+    def invoke(self, document):
+        method = self.entry.consolidar_sabana._function.get_user_function().__wrapped__
+        return asyncio.run(method(self.request(document), None))
+
     def test_azure_functions_can_index_the_app(self):
         functions = self.entry.app.get_functions()
         names = {f.get_function_name() for f in functions}
@@ -352,7 +358,7 @@ class HttpTests(unittest.TestCase):
         self.assertIn("OrquestarActualizacionTerceros", names)
 
     def test_invalid_request_returns_400_without_sql(self):
-        response = self.entry.consolidar_sabana(self.request({}))
+        response = self.invoke({})
         self.assertEqual(response.status_code, 400)
         self.assertIn("correlacion", json.loads(response.get_body()))
 
@@ -361,11 +367,33 @@ class HttpTests(unittest.TestCase):
         document = {k: getattr(p, k) for k in ("drive_id", "item_id", "nombre_archivo", "ruta_sharepoint", "version_origen", "sala", "id_perfil")}
         document.update(fecha_modificacion_origen="2026-10-26T15:30:00Z", contenido_base64=base64.b64encode(p.content).decode("ascii"))
         with patch.object(self.entry, "consolidate", return_value=({"estado": "PUBLICADA", "id_carga": 1}, 200)):
-            self.assertEqual(self.entry.consolidar_sabana(self.request(document)).status_code, 200)
+            self.assertEqual(self.invoke(document).status_code, 200)
         with patch.object(self.entry, "consolidate", side_effect=AppError("SQL_NO_DISPONIBLE", "Reintente.", 503)):
-            result = self.entry.consolidar_sabana(self.request(document))
+            result = self.invoke(document)
             self.assertEqual(result.status_code, 503)
             self.assertEqual(result.headers["Retry-After"], "10")
+
+    def test_expected_dispatch_failure_keeps_committed_excel_success(self):
+        p=payload()
+        document={k:getattr(p,k) for k in ("drive_id","item_id","nombre_archivo","ruta_sharepoint","version_origen","sala","id_perfil")}
+        document.update(fecha_modificacion_origen="2026-10-26T15:30:00Z",contenido_base64=base64.b64encode(p.content).decode())
+        with patch.dict(os.environ,{"NOTIF_AUTOMATION_ENABLED":"1"}), \
+             patch.object(self.entry,"consolidate",return_value=({"estado":"PUBLICADA","id_carga":1},200)):
+            result=self.invoke(document)
+        body=json.loads(result.get_body())
+        self.assertEqual(result.status_code,200)
+        self.assertEqual(body["estado"],"PUBLICADA")
+        self.assertEqual(body["esperadas"]["estado"],"AVISO_PENDIENTE")
+
+    def test_rejected_excel_does_not_schedule_expected_notifications(self):
+        from unittest.mock import AsyncMock
+        p=payload()
+        document={k:getattr(p,k) for k in ("drive_id","item_id","nombre_archivo","ruta_sharepoint","version_origen","sala","id_perfil")}
+        document.update(fecha_modificacion_origen="2026-10-26T15:30:00Z",contenido_base64=base64.b64encode(p.content).decode())
+        with patch.object(self.entry,"consolidate",return_value=({"estado":"RECHAZADA"},422)), \
+             patch.object(self.entry,"schedule_expected",new_callable=AsyncMock) as schedule:
+            self.assertEqual(self.invoke(document).status_code,422)
+        schedule.assert_not_awaited()
 
 
 if __name__ == "__main__":

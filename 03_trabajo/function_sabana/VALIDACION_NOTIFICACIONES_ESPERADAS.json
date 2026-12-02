@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-11-06",
+  "version_regla": 1,
+  "instalador": "sql/16_instalar_notificaciones_esperadas.sql",
+  "fuente": "sql/16_notificaciones_esperadas.sql",
+  "pruebas_sql_y_instalador_aprobadas": 7,
+  "duracion_suite_sql_segundos": 79.053,
+  "transacciones_revertidas": true,
+  "instalacion_permanente_realizada": false,
+  "funcion_desplegada_modificada": false,
+  "automatizacion_del_generador_implementada": false,
+  "cruce_pst_implementado": false,
+  "instalador_un_lote_validado": true,
+  "repeticion_instalador_validada": true,
+  "execute_y_select_bajo_usuario_sql_funcion_validados": true,
+  "usuario_sql_probado": "func-jrb-sabana-dev-uami",
+  "repeticion_generador_sin_cambios_de_datos_o_fechas": true,
+  "prioridad_consolidado_canopus_y_varios_correos_validada": true,
+  "casos_varias_aseguradoras_verificados": 1376,
+  "simulacion_global": {
+    "id_carga_terceros": 9,
+    "obligaciones": 57131,
+    "relaciones_obligacion_correo": 175528,
+    "obligaciones_revision": 2,
+    "sin_correo": 17361,
+    "casos_independientes_excluidos": 77
+  },
+  "simulacion_carga_canopus_12": {
+    "obligaciones": 14046,
+    "relaciones_obligacion_correo": 46824,
+    "obligaciones_revision": 2,
+    "sin_correo": 1096,
+    "casos_independientes_excluidos": 45
+  },
+  "suite_local": {
+    "total": 136,
+    "aprobadas": 116,
+    "sql_opt_in_omitidas": 20,
+    "fallidas": 0
+  },
+  "observacion": "Los conteos de contactos son relaciones por obligacion; no son direcciones de correo unicas. Son pruebas y simulaciones, no datos publicados."
+}

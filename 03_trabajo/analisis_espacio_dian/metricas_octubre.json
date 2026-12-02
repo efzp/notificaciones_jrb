@@ -1,0 +1,407 @@
+﻿{
+  "cost": 267834,
+  "interval": "P1D",
+  "namespace": "Microsoft.Sql/servers/databases",
+  "resourceregion": "westus2",
+  "timespan": "2026-10-01T00:00:00Z/2026-11-01T00:00:00Z",
+  "value": [
+    {
+      "displayDescription": "App CPU billed. Applies to serverless databases.",
+      "errorCode": "Success",
+      "id": "/subscriptions/9b86c2e0-846c-4a39-badc-30d7f511c77d/resourceGroups/rg-dian-xml-cpabaas-dev/providers/Microsoft.Sql/servers/sql-dian-xml-cpabaas-dev/databases/sqldb-dian-xml-cpabaas-dev/providers/Microsoft.Insights/metrics/app_cpu_billed",
+      "name": {
+        "localizedValue": "App CPU billed",
+        "value": "app_cpu_billed"
+      },
+      "resourceGroup": "rg-dian-xml-cpabaas-dev",
+      "timeseries": [
+        {
+          "data": [
+            {
+              "average": 10.16085304347826,
+              "maximum": 10.244,
+              "timeStamp": "2026-10-01T00:00:00Z",
+              "total": 11684.981
+            },
+            {
+              "average": 10.142024305555555,
+              "maximum": 10.244,
+              "timeStamp": "2026-10-02T00:00:00Z",
+              "total": 2920.903
+            },
+            {
+              "timeStamp": "2026-10-03T00:00:00Z"
+            },
+            {
+              "timeStamp": "2026-10-04T00:00:00Z"
+            },
+            {
+              "average": 10.176242063492063,
+              "maximum": 10.927,
+              "timeStamp": "2026-10-05T00:00:00Z",
+              "total": 15386.478
+            },
+            {
+              "average": 10.195394478527607,
+              "maximum": 10.244,
+              "timeStamp": "2026-10-06T00:00:00Z",
+              "total": 16618.493
+            },
+            {
+              "average": 10.207388792203272,
+              "maximum": 10.618,
+              "timeStamp": "2026-10-07T00:00:00Z",
+              "total": 58651.656
+            },
+            {
+              "average": 10.201986251305255,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-08T00:00:00Z",
+              "total": 58620.613
+            },
+            {
+              "average": 10.213073893342628,
+              "maximum": 10.927,
+              "timeStamp": "2026-10-09T00:00:00Z",
+              "total": 58602.618
+            },
+            {
+              "average": 10.228004876349704,
+              "maximum": 10.927,
+              "timeStamp": "2026-10-10T00:00:00Z",
+              "total": 58729.204
+            },
+            {
+              "average": 10.221370234986944,
+              "maximum": 10.927,
+              "timeStamp": "2026-10-11T00:00:00Z",
+              "total": 58721.772
+            },
+            {
+              "average": 10.213757960675135,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-12T00:00:00Z",
+              "total": 58698.467
+            },
+            {
+              "average": 10.185100678142932,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-13T00:00:00Z",
+              "total": 58574.514
+            },
+            {
+              "average": 10.185112928484426,
+              "maximum": 10.471,
+              "timeStamp": "2026-10-14T00:00:00Z",
+              "total": 58533.844
+            },
+            {
+              "average": 10.186231251087523,
+              "maximum": 10.561,
+              "timeStamp": "2026-10-15T00:00:00Z",
+              "total": 58540.271
+            },
+            {
+              "average": 10.186879937358622,
+              "maximum": 10.461,
+              "timeStamp": "2026-10-16T00:00:00Z",
+              "total": 58543.999
+            },
+            {
+              "average": 10.195553546592489,
+              "maximum": 10.244,
+              "timeStamp": "2026-10-17T00:00:00Z",
+              "total": 58644.824
+            },
+            {
+              "average": 10.19370749956499,
+              "maximum": 10.578,
+              "timeStamp": "2026-10-18T00:00:00Z",
+              "total": 58583.237
+            },
+            {
+              "average": 10.191838030619346,
+              "maximum": 10.561,
+              "timeStamp": "2026-10-19T00:00:00Z",
+              "total": 58582.685
+            },
+            {
+              "average": 10.194952339537311,
+              "maximum": 10.551,
+              "timeStamp": "2026-10-20T00:00:00Z",
+              "total": 58610.781
+            },
+            {
+              "average": 10.191642024699949,
+              "maximum": 10.441,
+              "timeStamp": "2026-10-21T00:00:00Z",
+              "total": 58591.75
+            },
+            {
+              "average": 10.184542971468336,
+              "maximum": 10.521,
+              "timeStamp": "2026-10-22T00:00:00Z",
+              "total": 58540.753
+            },
+            {
+              "average": 10.19655810716771,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-23T00:00:00Z",
+              "total": 58609.816
+            },
+            {
+              "average": 10.192191196938065,
+              "maximum": 10.601,
+              "timeStamp": "2026-10-24T00:00:00Z",
+              "total": 58584.715
+            },
+            {
+              "average": 10.205118649965204,
+              "maximum": 10.927,
+              "timeStamp": "2026-10-25T00:00:00Z",
+              "total": 58659.022
+            },
+            {
+              "average": 10.19037051862165,
+              "maximum": 10.561,
+              "timeStamp": "2026-10-26T00:00:00Z",
+              "total": 58553.869
+            },
+            {
+              "average": 10.183098277961385,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-27T00:00:00Z",
+              "total": 58542.632
+            },
+            {
+              "average": 10.183178670842032,
+              "maximum": 10.561,
+              "timeStamp": "2026-10-28T00:00:00Z",
+              "total": 58532.911
+            },
+            {
+              "average": 10.187672407794016,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-29T00:00:00Z",
+              "total": 58558.741
+            },
+            {
+              "average": 10.183418754349338,
+              "maximum": 10.601,
+              "timeStamp": "2026-10-30T00:00:00Z",
+              "total": 58534.291
+            },
+            {
+              "average": 10.185383437717467,
+              "maximum": 10.581,
+              "timeStamp": "2026-10-31T00:00:00Z",
+              "total": 58545.584
+            }
+          ],
+          "metadatavalues": []
+        }
+      ],
+      "type": "Microsoft.Insights/metrics",
+      "unit": "Count"
+    },
+    {
+      "displayDescription": "App CPU percentage. Applies to serverless databases.",
+      "errorCode": "Success",
+      "id": "/subscriptions/9b86c2e0-846c-4a39-badc-30d7f511c77d/resourceGroups/rg-dian-xml-cpabaas-dev/providers/Microsoft.Sql/servers/sql-dian-xml-cpabaas-dev/databases/sqldb-dian-xml-cpabaas-dev/providers/Microsoft.Insights/metrics/app_cpu_percent",
+      "name": {
+        "localizedValue": "App CPU percentage",
+        "value": "app_cpu_percent"
+      },
+      "resourceGroup": "rg-dian-xml-cpabaas-dev",
+      "timeseries": [
+        {
+          "data": [
+            {
+              "average": 1.1729839735436276,
+              "maximum": 41.0,
+              "timeStamp": "2026-10-01T00:00:00Z",
+              "total": 4611.0
+            },
+            {
+              "average": 1.396282213772708,
+              "maximum": 41.0,
+              "timeStamp": "2026-10-02T00:00:00Z",
+              "total": 3305.0
+            },
+            {
+              "timeStamp": "2026-10-03T00:00:00Z"
+            },
+            {
+              "timeStamp": "2026-10-04T00:00:00Z"
+            },
+            {
+              "average": 0.7502138579982891,
+              "maximum": 35.0,
+              "timeStamp": "2026-10-05T00:00:00Z",
+              "total": 1754.0
+            },
+            {
+              "average": 0.9752089939463822,
+              "maximum": 39.0,
+              "timeStamp": "2026-10-06T00:00:00Z",
+              "total": 3383.0
+            },
+            {
+              "average": 0.11799512704490081,
+              "maximum": 50.0,
+              "timeStamp": "2026-10-07T00:00:00Z",
+              "total": 678.0
+            },
+            {
+              "average": 0.10529063696484511,
+              "maximum": 36.0,
+              "timeStamp": "2026-10-08T00:00:00Z",
+              "total": 605.0
+            },
+            {
+              "average": 0.05619345859429367,
+              "maximum": 18.0,
+              "timeStamp": "2026-10-09T00:00:00Z",
+              "total": 323.0
+            },
+            {
+              "average": 0.030651340996168577,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-10T00:00:00Z",
+              "total": 176.0
+            },
+            {
+              "average": 0.03620539599651871,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-11T00:00:00Z",
+              "total": 208.0
+            },
+            {
+              "average": 0.030450669914738125,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-12T00:00:00Z",
+              "total": 175.0
+            },
+            {
+              "average": 0.07264511644073687,
+              "maximum": 11.0,
+              "timeStamp": "2026-10-13T00:00:00Z",
+              "total": 418.0
+            },
+            {
+              "average": 0.054115190534191754,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-14T00:00:00Z",
+              "total": 311.0
+            },
+            {
+              "average": 0.059509309204802505,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-15T00:00:00Z",
+              "total": 342.0
+            },
+            {
+              "average": 0.05376718287802332,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-16T00:00:00Z",
+              "total": 309.0
+            },
+            {
+              "average": 0.04398470097357441,
+              "maximum": 5.0,
+              "timeStamp": "2026-10-17T00:00:00Z",
+              "total": 253.0
+            },
+            {
+              "average": 0.036018792413433094,
+              "maximum": 11.0,
+              "timeStamp": "2026-10-18T00:00:00Z",
+              "total": 207.0
+            },
+            {
+              "average": 0.39979123173277664,
+              "maximum": 49.0,
+              "timeStamp": "2026-10-19T00:00:00Z",
+              "total": 2298.0
+            },
+            {
+              "average": 0.23221429813880676,
+              "maximum": 48.0,
+              "timeStamp": "2026-10-20T00:00:00Z",
+              "total": 1335.0
+            },
+            {
+              "average": 0.05653157070794921,
+              "maximum": 8.0,
+              "timeStamp": "2026-10-21T00:00:00Z",
+              "total": 325.0
+            },
+            {
+              "average": 0.055323590814196244,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-22T00:00:00Z",
+              "total": 318.0
+            },
+            {
+              "average": 0.048364648573416845,
+              "maximum": 11.0,
+              "timeStamp": "2026-10-23T00:00:00Z",
+              "total": 278.0
+            },
+            {
+              "average": 0.049408489909533754,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-24T00:00:00Z",
+              "total": 284.0
+            },
+            {
+              "average": 0.04975643702157272,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-25T00:00:00Z",
+              "total": 286.0
+            },
+            {
+              "average": 0.04629307344239471,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-26T00:00:00Z",
+              "total": 266.0
+            },
+            {
+              "average": 0.04452948338841538,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-27T00:00:00Z",
+              "total": 256.0
+            },
+            {
+              "average": 0.04314544189283229,
+              "maximum": 9.0,
+              "timeStamp": "2026-10-28T00:00:00Z",
+              "total": 248.0
+            },
+            {
+              "average": 0.04645093945720251,
+              "maximum": 11.0,
+              "timeStamp": "2026-10-29T00:00:00Z",
+              "total": 267.0
+            },
+            {
+              "average": 0.047842727905358394,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-30T00:00:00Z",
+              "total": 275.0
+            },
+            {
+              "average": 0.05410577592205985,
+              "maximum": 10.0,
+              "timeStamp": "2026-10-31T00:00:00Z",
+              "total": 311.0
+            }
+          ],
+          "metadatavalues": []
+        }
+      ],
+      "type": "Microsoft.Insights/metrics",
+      "unit": "Percent"
+    }
+  ]
+}

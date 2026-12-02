@@ -1,0 +1,208 @@
+﻿{
+    "visibility":  [
+                       {
+                           "captured_at":  "\/Date(1794239345818)\/",
+                           "database_name":  "sqldb-dian-xml-cpabaas-dev",
+                           "audit_session":  81,
+                           "view_database_state":  1,
+                           "is_db_owner":  1
+                       }
+                   ],
+    "sessions":  [
+
+                 ],
+    "requests":  [
+                     {
+                         "session_id":  67,
+                         "program_name":  null,
+                         "host_name":  null,
+                         "status":  "background",
+                         "command":  "HADR_WINFAB_REPLICA_MGR",
+                         "start_time":  "\/Date(1793945218740)\/",
+                         "cpu_time":  31,
+                         "total_elapsed_time":  312120551,
+                         "wait_type":  "HADR_FABRIC_CALLBACK",
+                         "wait_time":  719161,
+                         "blocking_session_id":  0,
+                         "reads":  0,
+                         "writes":  0,
+                         "logical_reads":  0,
+                         "open_transaction_count":  0
+                     }
+                 ],
+    "connections":  [
+
+                    ],
+    "recent_resources":  [
+                             {
+                                 "end_time":  "\/Date(1794257334330)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257319303)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257304283)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257289270)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257274257)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257259240)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257244220)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257229207)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257214173)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257199150)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257184127)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             },
+                             {
+                                 "end_time":  "\/Date(1794257169100)\/",
+                                 "avg_cpu_percent":  0.00,
+                                 "avg_data_io_percent":  0.00,
+                                 "avg_log_write_percent":  0.00,
+                                 "max_worker_percent":  0.00,
+                                 "max_session_percent":  0.00
+                             }
+                         ],
+    "recent_query_activity":  [
+                                  {
+                                      "query_id":  886,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794239294803)\/",
+                                      "executions_in_intervals":  34,
+                                      "total_cpu_ms":  1.738
+                                  },
+                                  {
+                                      "query_id":  9,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794238890923)\/",
+                                      "executions_in_intervals":  11,
+                                      "total_cpu_ms":  2.829
+                                  },
+                                  {
+                                      "query_id":  726,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794238840700)\/",
+                                      "executions_in_intervals":  17,
+                                      "total_cpu_ms":  860.883
+                                  },
+                                  {
+                                      "query_id":  721,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794238840633)\/",
+                                      "executions_in_intervals":  17,
+                                      "total_cpu_ms":  0.781
+                                  },
+                                  {
+                                      "query_id":  631,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794238840627)\/",
+                                      "executions_in_intervals":  17,
+                                      "total_cpu_ms":  161.366
+                                  },
+                                  {
+                                      "query_id":  412,
+                                      "object_id":  1646628909,
+                                      "object_schema":  "dian",
+                                      "object_name":  "sp_ListarXmlPendientesExtraccion",
+                                      "last_execution_time":  "\/Date(1794238800183)\/",
+                                      "executions_in_intervals":  33,
+                                      "total_cpu_ms":  96.271
+                                  },
+                                  {
+                                      "query_id":  66,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794238515820)\/",
+                                      "executions_in_intervals":  9,
+                                      "total_cpu_ms":  4.949
+                                  },
+                                  {
+                                      "query_id":  506,
+                                      "object_id":  0,
+                                      "object_schema":  null,
+                                      "object_name":  null,
+                                      "last_execution_time":  "\/Date(1794230414560)\/",
+                                      "executions_in_intervals":  2,
+                                      "total_cpu_ms":  1.056
+                                  }
+                              ]
+}

@@ -1,5 +1,6 @@
 """Entrada HTTP de Azure Functions (Python v2)."""
 import json
+import asyncio
 import logging
 import os
 from uuid import uuid4
@@ -9,6 +10,7 @@ import azure.durable_functions as df
 
 from sabana.domain import AppError, Payload
 from sabana.service import consolidate
+from notificaciones.dispatch import schedule as schedule_expected
 
 app = df.DFApp(http_auth_level=func.AuthLevel.FUNCTION)
 from pst.functions import bp as pst_blueprint
@@ -17,11 +19,14 @@ from terceros.functions import bp as terceros_blueprint
 app.register_functions(terceros_blueprint)
 from canopus.functions import bp as canopus_blueprint
 app.register_functions(canopus_blueprint)
+from notificaciones.functions import bp as notificaciones_blueprint
+app.register_functions(notificaciones_blueprint)
 
 
 @app.function_name(name="ConsolidarSabana")
 @app.route(route="consolidar-sabana", methods=["POST"])
-def consolidar_sabana(req: func.HttpRequest) -> func.HttpResponse:
+@app.durable_client_input(client_name="client")
+async def consolidar_sabana(req: func.HttpRequest, client) -> func.HttpResponse:
     correlation = str(uuid4())
     status = 500
     try:
@@ -34,11 +39,14 @@ def consolidar_sabana(req: func.HttpRequest) -> func.HttpResponse:
         except (ValueError, UnicodeDecodeError):
             raise AppError("JSON_INVALIDO", "Envie un objeto JSON valido.") from None
         payload = Payload.from_json(document, max_bytes=maximum)
-        result, status = consolidate(
+        result, status = await asyncio.to_thread(consolidate,
             payload,
             max_seconds=int(os.environ.get("MAX_PROCESSING_SECONDS", "100")),
             max_rows=int(os.environ.get("MAX_EXCEL_ROWS", "2000")),
         )
+        if status == 200 and result.get("estado") == "PUBLICADA":
+            revision = str(result["id_carga"]) + ":" + payload.content_hash.hex() + ":" + payload.version_origen
+            result["esperadas"] = await schedule_expected(client, "CONSOLIDADO", revision)
     except AppError as error:
         status = error.status
         result = {"estado": "ERROR", "codigo": error.code, "mensaje": error.message}

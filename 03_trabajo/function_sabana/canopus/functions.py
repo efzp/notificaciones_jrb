@@ -40,7 +40,7 @@ async def start(req: func.HttpRequest, client):
         if not current:
             # Unicamente se conserva la referencia al archivo, nunca el base64 en Durable.
             reference = await asyncio.wait_for(asyncio.to_thread(storage.stage, info, content), timeout=60)
-            await asyncio.wait_for(client.start_new("OrquestarCargaCanopus", instance_id=job,
+            await asyncio.wait_for(client.start_new("OrquestarCargaCanopusV2", instance_id=job,
                                                    client_input=reference), timeout=10)
         location = req.url.split("?", 1)[0].rstrip("/") + "/" + job
         return response({"id_seguimiento": job, "estado": current.runtime_status.name if current else "ACEPTADA",
@@ -103,9 +103,18 @@ def orchestrate(context):
     return (yield from run_orchestration(context))
 
 
-def run_orchestration(context):
+@bp.function_name(name="OrquestarCargaCanopusV2")
+@bp.orchestration_trigger(context_name="context")
+def orchestrate_v2(context):
+    return (yield from run_orchestration(context, programar=True))
+
+
+def run_orchestration(context, programar=False):
     context.set_custom_status({"fase": "PROCESANDO"})
     result = yield context.call_activity_with_retry("CanopusProcesar", df.RetryOptions(15000, 3), context.get_input())
+    if programar and result["estado"] == "PUBLICADA":
+        result["esperadas"] = yield context.call_activity_with_retry("ProgramarNotificacionesEsperadas",
+            df.RetryOptions(10000, 3), {"origen": "CANOPUS", "revision": context.instance_id})
     context.set_custom_status({"fase": result["estado"]})
     return result
 

@@ -28,7 +28,7 @@ def response(document, status=200, location=None):
 async def launch(client, job_id, document):
     current = await asyncio.wait_for(client.get_status(job_id), timeout=15)
     if not current:
-        await asyncio.wait_for(client.start_new("OrquestarActualizacionTerceros", instance_id=job_id,
+        await asyncio.wait_for(client.start_new("OrquestarActualizacionTercerosV2", instance_id=job_id,
                                                client_input=document), timeout=15)
         return "ACEPTADA"
     return current.runtime_status.name
@@ -122,6 +122,20 @@ async def recovery(timer: func.TimerRequest, client):
 @bp.orchestration_trigger(context_name="context")
 def orchestrate(context):
     return (yield from run_orchestration(context))
+
+
+@bp.function_name(name="OrquestarActualizacionTercerosV2")
+@bp.orchestration_trigger(context_name="context")
+def orchestrate_v2(context):
+    return (yield from run_orchestration_v2(context))
+
+
+def run_orchestration_v2(context):
+    result = yield from run_orchestration(context)
+    if result and result["estado"] in {"COMPLETADA", "SIN_PENDIENTES"}:
+        result["esperadas"] = yield context.call_activity_with_retry("ProgramarNotificacionesEsperadas",
+            df.RetryOptions(10000, 3), {"origen": "TERCEROS", "revision": context.instance_id})
+    return result
 
 
 def run_orchestration(context):

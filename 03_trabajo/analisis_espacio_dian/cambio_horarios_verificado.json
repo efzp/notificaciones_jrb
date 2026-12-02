@@ -1,0 +1,15 @@
+﻿{
+    "verified_at":  "2026-11-09T10:44:34.2439173-05:00",
+    "resource_group":  "rg-dian-xml-cpabaas-dev",
+    "function":  "ProgramarExtraccionXmlDian",
+    "function_previous_cron":  "0 */5 * * * *",
+    "function_current_cron":  "0 0 3 */3 * *",
+    "function_deployment_id":  "b72986c4-83a2-41ae-aa1a-b6d60df1a6f9",
+    "function_deployment_status":  "Succeeded",
+    "job":  "job-inferencia-plantillas-dev",
+    "job_previous_cron":  "*/10 * * * *",
+    "job_current_cron":  "0 4 */3 * *",
+    "job_provisioning_state":  "Succeeded",
+    "cron_timezone":  "UTC",
+    "note":  "Calendario: días 1,4,7,10,13,16,19,22,25,28,31 de cada mes (cuando existan). El intervalo varía en el cambio de mes."
+}

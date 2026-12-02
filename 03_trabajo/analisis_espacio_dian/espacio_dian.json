@@ -1,0 +1,928 @@
+﻿{
+    "captured_at":  "2026-11-09T10:25:49.1065256-05:00",
+    "database":  "sqldb-dian-xml-cpabaas-dev",
+    "files":  [
+                  {
+                      "name":  "data_0",
+                      "type_desc":  "ROWS",
+                      "allocated_mb":  112.000000,
+                      "used_mb":  104.250000,
+                      "max_size":  4194304,
+                      "growth":  2048
+                  },
+                  {
+                      "name":  "log",
+                      "type_desc":  "LOG",
+                      "allocated_mb":  72.000000,
+                      "used_mb":  15.851562,
+                      "max_size":  23592960,
+                      "growth":  2048
+                  },
+                  {
+                      "name":  "XTP",
+                      "type_desc":  "FILESTREAM",
+                      "allocated_mb":  0.000000,
+                      "used_mb":  null,
+                      "max_size":  -1,
+                      "growth":  0
+                  }
+              ],
+    "tables":  [
+                   {
+                       "schema_name":  "contabilidad",
+                       "table_name":  "MovimientoHistorico",
+                       "row_count":  32103,
+                       "reserved_mb":  33.851562,
+                       "used_mb":  33.679687,
+                       "data_mb":  18.929687,
+                       "indexes_mb":  14.750000,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "contabilidad",
+                       "table_name":  "CargaMovimiento",
+                       "row_count":  35743,
+                       "reserved_mb":  7.578125,
+                       "used_mb":  7.507812,
+                       "data_mb":  5.968750,
+                       "indexes_mb":  1.539062,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "CargaDocumento",
+                       "row_count":  3785,
+                       "reserved_mb":  6.390625,
+                       "used_mb":  6.265625,
+                       "data_mb":  6.046875,
+                       "indexes_mb":  0.218750,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "DocumentoProcesoHistorial",
+                       "row_count":  14101,
+                       "reserved_mb":  4.328125,
+                       "used_mb":  4.179687,
+                       "data_mb":  3.250000,
+                       "indexes_mb":  0.929687,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "XmlExtraccion",
+                       "row_count":  3130,
+                       "reserved_mb":  3.328125,
+                       "used_mb":  3.250000,
+                       "data_mb":  3.007812,
+                       "indexes_mb":  0.242187,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "Documento",
+                       "row_count":  3593,
+                       "reserved_mb":  3.531250,
+                       "used_mb":  3.242187,
+                       "data_mb":  1.851562,
+                       "indexes_mb":  1.390625,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "DocumentoVersion",
+                       "row_count":  3593,
+                       "reserved_mb":  3.218750,
+                       "used_mb":  2.984375,
+                       "data_mb":  2.296875,
+                       "indexes_mb":  0.687500,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "DocumentoXml",
+                       "row_count":  3570,
+                       "reserved_mb":  2.710937,
+                       "used_mb":  2.625000,
+                       "data_mb":  1.757812,
+                       "indexes_mb":  0.867187,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "XmlLinea",
+                       "row_count":  7034,
+                       "reserved_mb":  1.570312,
+                       "used_mb":  1.515625,
+                       "data_mb":  1.500000,
+                       "indexes_mb":  0.015625,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "ConsultaDian",
+                       "row_count":  3593,
+                       "reserved_mb":  1.468750,
+                       "used_mb":  1.265625,
+                       "data_mb":  0.703125,
+                       "indexes_mb":  0.562500,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "DatasetFila",
+                       "row_count":  1540,
+                       "reserved_mb":  1.265625,
+                       "used_mb":  0.960937,
+                       "data_mb":  0.726562,
+                       "indexes_mb":  0.234375,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "PerfilRatioCuenta",
+                       "row_count":  1548,
+                       "reserved_mb":  0.445312,
+                       "used_mb":  0.429687,
+                       "data_mb":  0.414062,
+                       "indexes_mb":  0.015625,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "PropuestaValorOpcion",
+                       "row_count":  195,
+                       "reserved_mb":  0.273437,
+                       "used_mb":  0.148437,
+                       "data_mb":  0.062500,
+                       "indexes_mb":  0.085937,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "PropuestaValorLinea",
+                       "row_count":  527,
+                       "reserved_mb":  0.140625,
+                       "used_mb":  0.109375,
+                       "data_mb":  0.046875,
+                       "indexes_mb":  0.062500,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "XmlExtraccionError",
+                       "row_count":  440,
+                       "reserved_mb":  0.132812,
+                       "used_mb":  0.101562,
+                       "data_mb":  0.085937,
+                       "indexes_mb":  0.015625,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "PrediccionPlantilla",
+                       "row_count":  65,
+                       "reserved_mb":  0.210937,
+                       "used_mb":  0.085937,
+                       "data_mb":  0.039062,
+                       "indexes_mb":  0.046875,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "contabilidad",
+                       "table_name":  "CargaArchivo",
+                       "row_count":  5,
+                       "reserved_mb":  0.210937,
+                       "used_mb":  0.046875,
+                       "data_mb":  0.007812,
+                       "indexes_mb":  0.039062,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "CargaArchivo",
+                       "row_count":  7,
+                       "reserved_mb":  0.210937,
+                       "used_mb":  0.046875,
+                       "data_mb":  0.007812,
+                       "indexes_mb":  0.039062,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "dian",
+                       "table_name":  "Cliente",
+                       "row_count":  1,
+                       "reserved_mb":  0.140625,
+                       "used_mb":  0.031250,
+                       "data_mb":  0.007812,
+                       "indexes_mb":  0.023437,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "PerfilRatioVersion",
+                       "row_count":  1,
+                       "reserved_mb":  0.140625,
+                       "used_mb":  0.031250,
+                       "data_mb":  0.007812,
+                       "indexes_mb":  0.023437,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   },
+                   {
+                       "schema_name":  "ml",
+                       "table_name":  "DatasetVersion",
+                       "row_count":  1,
+                       "reserved_mb":  0.140625,
+                       "used_mb":  0.031250,
+                       "data_mb":  0.007812,
+                       "indexes_mb":  0.023437,
+                       "lob_mb":  0.000000,
+                       "overflow_mb":  0.000000,
+                       "temporal_type_desc":  "NON_TEMPORAL_TABLE",
+                       "is_memory_optimized":  false
+                   }
+               ],
+    "indexes":  [
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "MovimientoHistorico",
+                        "index_name":  "PK_ContMov",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  19.031250,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  19.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "CargaDocumento",
+                        "index_name":  "PK_DianCargaDocumento",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  6.093750,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  6.132812
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "MovimientoHistorico",
+                        "index_name":  "IX_ContMov_Hash",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  6.031250,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  6.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaMovimiento",
+                        "index_name":  "PK_ContCargaMov",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  6.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  6.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "MovimientoHistorico",
+                        "index_name":  "IX_ContMov_Fecha",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  3.460937,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  3.507812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoProcesoHistorial",
+                        "index_name":  "PK_DianDocumentoProcesoHistorial",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  3.265625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  3.320312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "MovimientoHistorico",
+                        "index_name":  "UQ_ContMov_OrigenID",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  3.117187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  3.132812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "XmlExtraccion",
+                        "index_name":  "PK_DianXmlExtraccion",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  3.023437,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  3.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoVersion",
+                        "index_name":  "PK_DianDocumentoVersion",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  2.312500,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  2.382812
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "MovimientoHistorico",
+                        "index_name":  "UQ_ContMov_Alcance",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  2.039062,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  2.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Documento",
+                        "index_name":  "PK_DianDocumento",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  1.867187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  1.945312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoXml",
+                        "index_name":  "PK_DianDocumentoXml",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  1.773437,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  1.820312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "XmlLinea",
+                        "index_name":  "PK_DianXmlLinea",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  1.515625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  1.570312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaMovimiento",
+                        "index_name":  "IX_ContCargaMov_Movimiento",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  1.492187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  1.507812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoProcesoHistorial",
+                        "index_name":  "IX_DianDocumentoProceso_DocumentoFecha",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.914062,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  1.007812
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "DatasetFila",
+                        "index_name":  "PK_MlDatasetFila",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.742187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.882812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Documento",
+                        "index_name":  "UQ_DianDocumento_ClienteClave",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.734375,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.820312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "ConsultaDian",
+                        "index_name":  "PK_DianConsulta",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.718750,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.820312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoXml",
+                        "index_name":  "UQ_DianDocumentoXml_Hash",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.609375,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.632812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Documento",
+                        "index_name":  "IX_DianDocumento_Cola",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.445312,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.570312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PerfilRatioCuenta",
+                        "index_name":  "PK_MlPerfilRatioCuenta",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.429687,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.445312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoVersion",
+                        "index_name":  "UQ_DianDocumentoVersion_Hash",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.367187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.382812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoXml",
+                        "index_name":  "UX_DianDocumentoXml_Vigente",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.242187,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.257812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "XmlExtraccion",
+                        "index_name":  "IX_DianXmlExtraccion_Documento",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.226562,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.257812
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "DatasetFila",
+                        "index_name":  "UX_MlDatasetFila_Clave",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.218750,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.382812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Documento",
+                        "index_name":  "IX_DianDocumento_Revision",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.195312,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.195312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "ConsultaDian",
+                        "index_name":  "IX_DianConsulta_DocumentoFecha",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.187500,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.195312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "ConsultaDian",
+                        "index_name":  "UQ_DianConsulta_Correlation",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.179687,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.257812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "ConsultaDian",
+                        "index_name":  "UQ_DianConsulta_Intento",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.179687,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.195312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "CargaDocumento",
+                        "index_name":  "IX_DianCargaDocumento_Documento",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.171875,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.257812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoVersion",
+                        "index_name":  "UQ_DianDocumentoVersion_Numero",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.156250,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.195312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "DocumentoVersion",
+                        "index_name":  "UX_DianDocumentoVersion_Vigente",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.148437,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.257812
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "XmlExtraccionError",
+                        "index_name":  "PK_DianXmlExtraccionError",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.101562,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.132812
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PropuestaValorOpcion",
+                        "index_name":  "PK_MlPropuestaValorOpcion",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.078125,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.132812
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PropuestaValorLinea",
+                        "index_name":  "PK_MlPropuestaValorLinea",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.062500,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PrediccionPlantilla",
+                        "index_name":  "PK_MlPrediccionPlantilla",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.054687,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PropuestaValorLinea",
+                        "index_name":  "UQ_MlPropuestaValorLinea_Cuenta",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.046875,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PropuestaValorOpcion",
+                        "index_name":  "IX_MlPropuestaValorOpcion_Revision",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.039062,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PropuestaValorOpcion",
+                        "index_name":  "UQ_MlPropuestaValorOpcion_Identidad",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.031250,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PrediccionPlantilla",
+                        "index_name":  "UX_MlPrediccionPlantilla_XmlModelo",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "DatasetVersion",
+                        "index_name":  "PK_MlDatasetVersion",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "DatasetVersion",
+                        "index_name":  "UQ_MlDatasetVersion_Hash",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PerfilRatioVersion",
+                        "index_name":  "PK_MlPerfilRatioVersion",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PerfilRatioVersion",
+                        "index_name":  "UQ_MlPerfilRatioVersion_Contenido",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "ml",
+                        "table_name":  "PrediccionPlantilla",
+                        "index_name":  "IX_MlPrediccionPlantilla_Revision",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "PK_ContCarga",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "UQ_ContCarga_Alcance",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "UX_ContCarga_Archivo",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Cliente",
+                        "index_name":  "PK_DianCliente",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "Cliente",
+                        "index_name":  "UQ_DianCliente_Nit",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "IX_DianCargaArchivo_ClienteHash",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "PK_DianCargaArchivo",
+                        "type_desc":  "CLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "dian",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "UX_DianCargaArchivo_SharePointVersion",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.015625,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.070312
+                    },
+                    {
+                        "schema_name":  "contabilidad",
+                        "table_name":  "CargaArchivo",
+                        "index_name":  "UX_ContCarga_SharePointVersion",
+                        "type_desc":  "NONCLUSTERED",
+                        "used_mb":  0.000000,
+                        "lob_mb":  0.000000,
+                        "reserved_mb":  0.000000
+                    }
+                ],
+    "large_columns":  [
+                          {
+                              "schema_name":  "dian",
+                              "table_name":  "CargaDocumento",
+                              "column_name":  "FilaOrigenJson",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "dian",
+                              "table_name":  "DocumentoProcesoHistorial",
+                              "column_name":  "DetalleJson",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "LlaveAsiento",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "NitProveedorNorm",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "CiudadProveedorModelo",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "TaxLevelProveedorLimpio",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "TaxSchemeIdLimpio",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "TaxSchemeNombreLimpio",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "CodigoIndustriaProveedorLimpio",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "StandardItemIdentificationLimpio",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "DatasetFila",
+                              "column_name":  "TargetPlantillaCuentas",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PerfilRatioCuenta",
+                              "column_name":  "PlantillaCuentas",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PrediccionPlantilla",
+                              "column_name":  "PlantillaTop1",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PrediccionPlantilla",
+                              "column_name":  "PlantillaTop2",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PrediccionPlantilla",
+                              "column_name":  "PlantillaTop3",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PrediccionPlantilla",
+                              "column_name":  "PlantillaCorregida",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PrediccionPlantilla",
+                              "column_name":  "EtiquetasRevisionJson",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PropuestaValorOpcion",
+                              "column_name":  "PlantillaCuentas",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          },
+                          {
+                              "schema_name":  "ml",
+                              "table_name":  "PropuestaValorOpcion",
+                              "column_name":  "EtiquetasJson",
+                              "data_type":  "nvarchar",
+                              "max_length":  -1
+                          }
+                      ]
+}

@@ -75,7 +75,7 @@ Si la orquestacion queda `Failed` o `Terminated`, revisar acceso/disponibilidad 
 - La identidad de contenido es biblioteca + archivo + SHA256 + parser. Los reintentos no duplican filas ni direcciones. Un contenido antiguo puede reutilizarse si aparece como una revision posterior; un evento anterior o dos contenidos con igual fecha se rechazan. Los metadatos de la carga reutilizada reflejan la ultima revision aceptada; no se genera un historial adicional por cada evento repetido.
 - `rep.vw_contactos_caso` aplica **CONSOLIDADO > CANOPUS para paciente/empleador > MAESTRO_TERCEROS para entidades**. Conserva varios correos de la fuente preferida. Para empleadores exige correspondencia de entidad; compartir cedula no autoriza cambiar la empresa.
 
-La publicacion queda disponible inmediatamente en esa vista. Esta entrega no crea obligaciones pendientes ni cruza PST. Tampoco envia avisos a la cola del maestro de terceros, que todavia no consume Canopus y excluye pacientes.
+La publicacion queda disponible inmediatamente en esa vista. Con SQL16/17 y NOTIF_AUTOMATION_ENABLED=1, las nuevas orquestaciones programan tambien la generacion de esperadas en segundo plano; consultar NOTIFICACIONES_AUTOMATIZACION.md. La carga PUBLICADA y la generacion de esperadas tienen seguimiento separado. Canopus no solicita reconstruir el maestro de terceros, que excluye pacientes. El cruce PST sigue siendo un paso posterior.
 
 ## Validar en SQL
 

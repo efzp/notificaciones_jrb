@@ -1,0 +1,36 @@
+{
+    "timeframe":  "Custom",
+    "timePeriod":  {
+                       "to":  "2026-10-31T23:59:59Z",
+                       "from":  "2026-10-01T00:00:00Z"
+                   },
+    "dataset":  {
+                    "filter":  {
+                                   "dimensions":  {
+                                                      "operator":  "In",
+                                                      "name":  "ResourceGroupName",
+                                                      "values":  [
+                                                                     "rg-dian-xml-cpabaas-dev"
+                                                                 ]
+                                                  }
+                               },
+                    "aggregation":  {
+                                        "cost":  {
+                                                     "function":  "Sum",
+                                                     "name":  "PreTaxCost"
+                                                 }
+                                    },
+                    "grouping":  [
+                                     {
+                                         "name":  "MeterSubCategory",
+                                         "type":  "Dimension"
+                                     },
+                                     {
+                                         "name":  "Meter",
+                                         "type":  "Dimension"
+                                     }
+                                 ],
+                    "granularity":  "Monthly"
+                },
+    "type":  "ActualCost"
+}
