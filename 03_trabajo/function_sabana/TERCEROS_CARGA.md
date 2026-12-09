@@ -105,6 +105,35 @@ ORDER BY metodo,puntaje DESC,nombre_origen;
 
 Las capturas v1 siguen siendo legibles y reejecutables. Una nueva agrupacion crea otra publicacion sin borrar respaldos anteriores. Las decisiones manuales previas permanecen vinculadas a sus asociaciones originales; no se propagan automaticamente si cambia el representante de una agrupacion.
 
+## Reglas especificas de contacto autorizadas el 2 de diciembre de 2026
+
+La version `terceros-v2-reglas1` mantiene la agrupacion v2 y agrega excepciones exactas
+en `terceros/contact_rules.py`, antes de la busqueda aproximada:
+
+| Nombre y rol observados en JNC | Entidad y rol de destino |
+|---|---|
+| SURAMERICANA / SURAMERICANA CIA, aseguradora | 33, aseguradora |
+| PREVISORA SEGUROS, empleador | 362, ultimoempleador |
+| LA PREVISORA COMPAÑÍA DE SEGUROS-CIA / PREVISORA COMPAÑÍA DE SEGUROS / PREVISORA DE SEGUROS, aseguradora | 362, ultimoempleador |
+| ASULADO SEGUROS DE VIDA SA, empleador | 34, aseguradora |
+
+La autorizacion corresponde a la instruccion del usuario del 2 de diciembre de 2026.
+Son excepciones para reutilizar contactos, no fusiones generales de entidades ni
+validaciones historicas de destinatarios. Se exige que ID y nombre de destino coincidan;
+un destino ausente o cambiado produce `REGLA_DESTINO_NO_COINCIDE` y no una asociacion.
+Las reglas no admiten coincidencias parciales ni nombres compuestos con otras empresas.
+Se conservan los controles de correo e identidad del caso de origen.
+
+`ref.entidad_correo_fuente.detalle_fuentes` conserva el identificador de regla, el rol y
+el nombre originales junto con la fuente. La instantanea conserva tambien la definicion
+versionada completa en `reglas_contactos`. Una certificacion observada en otro rol no se
+cuenta como certificado exacto del rol de destino. Las capturas v1/v2 siguen siendo legibles.
+Las excepciones no se presentan como coincidencias automaticas de proximidad en
+`ref.entidad_equivalencia`; se auditan como reglas de contacto en su procedencia.
+
+La actualizacion requiere desplegar el codigo, capturar/publicar un nuevo corte y ejecutar
+el generador de esperadas. No requiere migracion DDL ni cambios en Power Automate.
+
 ## Permisos y despliegue
 
 La migracion necesita una identidad con permisos DDL en JRB. Crea `rol_carga_terceros` y `rol_revision_terceros` sin asignarlos a usuarios. La carga inicial se ejecuta con la identidad Entra de Azure CLI. Para automatizar despues en Functions se requiere provisionar lectura de las consultas JNC/JRB con una identidad de ejecucion, y asignar el rol de escritura del catalogo en JRB. El rol de revision permite insertar decisiones, no actualizarlas ni borrarlas. La identidad de GitHub no recibe permisos SQL en esta entrega.

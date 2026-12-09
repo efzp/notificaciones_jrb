@@ -299,6 +299,8 @@ class CheckpointTests(unittest.TestCase):
     def test_prepare_does_not_copy_a_previously_completed_source_again(self):
         repo = Mock()
         repo.known.return_value = {"id_carga":7,"estado":"COMPLETA"}
+        repo.receipt_progress.return_value = {"recibos_pendientes":0}
+        repo.body_progress.return_value = {"cuerpos_pendientes":0}
         @contextmanager
         def repository():
             yield repo

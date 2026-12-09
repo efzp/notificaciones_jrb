@@ -1,0 +1,51 @@
+{
+  "fecha_colombia": "2026-12-02",
+  "version": "terceros-v2-reglas1",
+  "reglas": "contactos-autorizados-20261202-v1",
+  "autorizacion": "Solicitud del usuario de aplicar las reglas especificas de Suramericana, Previsora y Asulado",
+  "suite_local": {"total": 163, "aprobadas": 136, "omitidas_sql_opt_in": 27, "fallidas": 0},
+  "integracion_motor": {
+    "publicacion_y_generacion_probadas_en_transaccion_revertida": true,
+    "publicacion_original_restaurada_tras_prueba": 9,
+    "procedencia_regla_rol_nombre_verificada": true,
+    "datos_publicados_coinciden_con_simulacion": true
+  },
+  "despliegue": {
+    "function_app": "func-jrb-sabana-dev",
+    "resultado_cli": "Deployment was successful.",
+    "host": "Running",
+    "funciones_sabana_canopus_pst_terceros_indexadas": true,
+    "archivos_de_ejecucion": 42,
+    "ddl_o_configuracion_modificados": false,
+    "commit_o_push_realizados": false
+  },
+  "publicacion_sql": {
+    "transaccion_atomica_confirmada": true,
+    "id_carga_terceros_anterior": 9,
+    "id_carga_terceros_vigente": 11,
+    "sha256_instantanea": "73509f5e355721018e5a81f0cf4a6353eafb83d8d2919a8e26db2a7a907c30d8",
+    "asociaciones_distintas": 1753,
+    "obligaciones_activas": 62790,
+    "contactos_por_obligacion": 226467,
+    "antes": {"LISTA_PARA_CRUCE": 43252, "SIN_CORREO": 19534, "REVISION": 2, "SIN_ENTIDAD": 2},
+    "despues": {"LISTA_PARA_CRUCE": 46312, "SIN_CORREO": 16474, "REVISION": 2, "SIN_ENTIDAD": 2},
+    "terceros": [
+      {"id_entidad": 33, "tipo_parte": "aseguradora", "correos_maestro": 8, "obligaciones_listas": 1878, "obligaciones_sin_correo": 0},
+      {"id_entidad": 34, "tipo_parte": "aseguradora", "correos_maestro": 1, "obligaciones_listas": 848, "obligaciones_sin_correo": 0},
+      {"id_entidad": 362, "tipo_parte": "ultimoempleador", "correos_maestro": 4, "obligaciones_listas": 61, "obligaciones_sin_correo": 0}
+    ]
+  },
+  "alcance": [
+    "La actualizacion completa del maestro incorpora tambien contactos recientes de otras entidades; la reduccion global de 3060 no se atribuye exclusivamente a las tres reglas.",
+    "Previsora tenia 60 obligaciones sin correo en la vista anterior; la regeneracion con las fuentes vigentes produce 61 listas para cruce.",
+    "LISTA_PARA_CRUCE no acredita envio, entrega, lectura ni autorizacion historica del destinatario.",
+    "No se enviaron correos ni se modificaron los flujos Power Automate ni las fuentes JNC."
+  ],
+  "evidencia_local_excluida_de_git": [
+    "resultados/validacion_reglas_motor_20261202.json",
+    "resultados/aplicacion_reglas_motor_20261202.json",
+    "resultados/manifest_reglas_20261202.json",
+    "resultados/pruebas_reglas_contactos_20261202.log",
+    "resultados/deploy_reglas_20261202.log"
+  ]
+}

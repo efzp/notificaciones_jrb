@@ -1,13 +1,14 @@
-"""Extraccion de metadatos: no interpreta cumplimiento ni persiste cuerpos."""
+"""Extraccion de metadatos; pst.bodies extrae y guarda texto por separado."""
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email import policy
 from email.parser import Parser
 from email.utils import getaddresses, parsedate_to_datetime
 
 from .domain import PstFailure
+from .receipts import requests as receipt_requests, structured_event, mapi_reports
 
 
 def text(value, maximum):
@@ -45,6 +46,13 @@ def record_values(record, wanted):
             result[entry.entry_type] = entry.data_as_boolean
         elif entry.value_type == 0x0102:
             result[entry.entry_type] = entry.data
+        elif entry.value_type == 0x0040:
+            raw = bytes(entry.data)
+            try:
+                result[entry.entry_type] = (datetime(1601, 1, 1, tzinfo=timezone.utc)
+                    + timedelta(microseconds=int.from_bytes(raw, "little") // 10)) if len(raw) == 8 else None
+            except (ValueError, OverflowError):
+                result[entry.entry_type] = None
     return result
 
 
@@ -82,18 +90,27 @@ def parse_report(headers, body):
     for kind, block in blocks:
         if not (block.get("Final-Recipient") or block.get("Original-Recipient")):
             continue
+        try:
+            report_date = utc(block.get("Last-Attempt-Date")) if block.get("Last-Attempt-Date") else None
+        except (ValueError, TypeError, OverflowError):
+            report_date = None
         results.append({"tipo": kind, "destinatario_original": text(block.get("Original-Recipient"), 1024),
                         "destinatario_final": text(block.get("Final-Recipient"), 1024),
                         "accion": text(block.get("Action"), 64), "estado": text(block.get("Status"), 64),
                         "disposicion": text(block.get("Disposition"), 512),
-                        "diagnostico": text(block.get("Diagnostic-Code"), 2048), "fecha_reporte_utc": None})
+                        "diagnostico": text(block.get("Diagnostic-Code"), 2048),
+                        "fecha_reporte_utc": report_date,
+                        "evento": structured_event(kind, block.get("Action"), block.get("Disposition")),
+                        "fuente": "MIME_DSN_MDN", "destinatario_confirmado": True,
+                        "codigo_razon_mapi": None, "codigo_diagnostico_mapi": None})
     return results
 
 
 def extract_message(message):
     props = record_values(message.get_record_set(0), {
         0x001a, 0x0c1e, 0x0c1f, 0x5d01, 0x0064, 0x0065, 0x5d02,
-        0x1035, 0x1042, 0x1046, 0x0031, 0x0e07, 0x0e08, 0x0e02, 0x0e03, 0x0e04})
+        0x1035, 0x1042, 0x1046, 0x0031, 0x0e07, 0x0e08, 0x0e02, 0x0e03, 0x0e04,
+        0x0023, 0x0029, 0x0032, 0x0080})
     cls = text(props.get(0x001a), 255)
     if not cls:
         raise PstFailure("PST_CLASE_AUSENTE")
@@ -113,11 +130,14 @@ def extract_message(message):
         sender = address(parsed[0][1]) if parsed else None
     represented = address(props.get(0x5d02)) if props.get(0x5d02) else address(props.get(0x0065), props.get(0x0064))
     complete_recipients = False
+    report_recipients = []
     try:
         native = message.recipients
         if native is not None:
             for index in range(native.number_of_record_sets):
-                row = record_values(native.get_record_set(index), {0x0c15, 0x3001, 0x3002, 0x3003, 0x39fe})
+                row = record_values(native.get_record_set(index), {0x0c15, 0x3001, 0x3002, 0x3003, 0x39fe,
+                                    0x0032, 0x0c1b, 0x0c20, 0x0c04, 0x0c05})
+                report_recipients.append(row)
                 kind = row.get(0x0c15)
                 if kind not in (1, 2, 3):
                     issues.append("PST_DESTINATARIO_TIPO_NO_RECONOCIDO")
@@ -170,6 +190,9 @@ def extract_message(message):
                 else:
                     issues.append("PST_REPORTE_CUERPO_NO_EXTRAIDO")
                 break
+        native_reports = mapi_reports(cls, props, report_recipients)
+        if not reports or any(r["destinatario_confirmado"] for r in native_reports):
+            reports.extend(native_reports)
         # Los destinatarios del propio reporte no son los destinatarios afectados del envio original.
     return {"identificador": int(message.identifier), "clase": cls,
             "message_id": text(props.get(0x1035) or headers.get("Message-ID"), 2048),
@@ -178,7 +201,7 @@ def extract_message(message):
             "recepcion": utc(message.delivery_time), "flags": props.get(0x0e07), "tamano": props.get(0x0e08),
             "destinatarios": recipients, "adjuntos": attachments, "referencias": references, "reportes": reports,
             "destinatarios_completos": complete_recipients, "adjuntos_reportados": count,
-            "incidencias": sorted(set(issues))}
+            "incidencias": sorted(set(issues)), **receipt_requests(props, headers)}
 
 
 def folder_at(file, path):

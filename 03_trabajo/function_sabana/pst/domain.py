@@ -39,6 +39,19 @@ class PstRequest:
 
     @property
     def job_id(self) -> str:
+        from .bodies import BODY_VERSION
+        from .receipts import RECEIPTS_VERSION
+        value = dict(self.document(), extractor=EXTRACTOR_VERSION, modelo=MODEL_VERSION, recibos=RECEIPTS_VERSION, cuerpos=BODY_VERSION)
+        return "pst-" + hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    @property
+    def receipts_job_id(self) -> str:
+        from .receipts import RECEIPTS_VERSION
+        value = dict(self.document(), extractor=EXTRACTOR_VERSION, modelo=MODEL_VERSION, recibos=RECEIPTS_VERSION)
+        return "pst-" + hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    @property
+    def legacy_job_id(self) -> str:
         value = dict(self.document(), extractor=EXTRACTOR_VERSION, modelo=MODEL_VERSION)
         return "pst-" + hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 

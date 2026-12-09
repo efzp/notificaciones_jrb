@@ -8,7 +8,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from email.utils import getaddresses
 
-VERSION = "terceros-v2"
+VERSION = "terceros-v2-reglas1"
 ROLES = {"ARL": "arl", "AFP": "afp", "EPS": "eps", "ASEGURADORA": "aseguradora",
          "ASEGURADORAS": "aseguradora", "COMPANIA SEGUROS": "aseguradora",
          "EMPLEADOR": "ultimoempleador", "ULTIMOEMPLEADOR": "ultimoempleador",
@@ -138,6 +138,7 @@ class Catalog:
             self.issue(origin, role, self.entities[eid], email, problem, reference)
 
     def jnc(self, rows):
+        from .contact_rules import find_rule
         for row in rows:
             role = ROLES.get(key(row.get("rol")))
             if role is None:
@@ -151,14 +152,25 @@ class Catalog:
             if not addresses:
                 self.counts["jnc_sin_correo_utilizable"] += 1
                 continue
-            match = self.matcher.resolve(name,role)
-            if match["id_entidad"] is None:
-                for address in addresses:
-                    self.issue("JNC", role, name, address,
-                               "ENTIDAD_AMBIGUA" if match["metodo"]=="AMBIGUA" else
-                               "ENTIDAD_PROXIMIDAD_REVISION" if match["metodo"]=="REVISION" else "ENTIDAD_SIN_EQUIVALENCIA", reference)
-                continue
-            eid = match["id_entidad"]
+            rule = find_rule(name, role)
+            source = row["fuente"]
+            if rule:
+                if not rule.target_matches(self.entities):
+                    for address in addresses:
+                        self.issue("JNC", role, name, address, "REGLA_DESTINO_NO_COINCIDE", reference)
+                    continue
+                eid, role = rule.target_id, rule.target_role
+                source = rule.source_label(source, name)
+                self.counts["jnc_regla_" + rule.rule_id] += 1
+            else:
+                match = self.matcher.resolve(name,role)
+                if match["id_entidad"] is None:
+                    for address in addresses:
+                        self.issue("JNC", role, name, address,
+                                   "ENTIDAD_AMBIGUA" if match["metodo"]=="AMBIGUA" else
+                                   "ENTIDAD_PROXIMIDAD_REVISION" if match["metodo"]=="REVISION" else "ENTIDAD_SIN_EQUIVALENCIA", reference)
+                    continue
+                eid = match["id_entidad"]
             # Clave de caso comun entre las fuentes JNC; no persiste datos de pacientes.
             parts = [str(row.get(n) or "").strip() for n in ("cedula", "radicado", "audiencia")]
             if not parts[0] or not parts[1]:
@@ -168,7 +180,7 @@ class Catalog:
             case = digest(parts)
             for address in addresses:
                 self.add(eid, role, address, "JNC", case, reference, row.get("fecha"),
-                         row["fuente"], bool(row.get("certificado_exacto")))
+                         source, bool(row.get("certificado_exacto")) and not (rule and rule.source_role != role))
 
     def pst(self, cases, messages):
         by_document = defaultdict(list)
@@ -213,6 +225,7 @@ class Catalog:
                          message.get("fecha"), "PST_ASUNTO_ROL_EMISOR_NOMBRE")
 
     def payload(self):
+        from .contact_rules import export as export_contact_rules
         groups = []
         totals = defaultdict(set)
         for (eid, role, email, origin), g in self.groups.items():
@@ -234,6 +247,7 @@ class Catalog:
             v["hash_soporte"] = digest(sorted(value["referencias"]))
             pending.append(v)
         return {"version": VERSION, "fecha_maxima": self.maximum.isoformat(),
+                "reglas_contactos": export_contact_rules(),
                 "normalizacion":self.matcher.export(),
                 "entidades": [{"id_entidad":k,"nombre":v} for k,v in sorted(self.entities.items())],
                 "asociaciones": groups, "pendientes": pending, "conteos": dict(sorted(self.counts.items()))}
@@ -241,7 +255,7 @@ class Catalog:
 
 def validate_snapshot(document):
     payload = document["datos"]
-    if payload.get("version") not in {"terceros-v1",VERSION} or digest(payload) != document.get("sha256"):
+    if payload.get("version") not in {"terceros-v1", "terceros-v2", VERSION} or digest(payload) != document.get("sha256"):
         raise ValueError("INSTANTANEA_INVALIDA")
     allowed = set(ROLES.values())
     seen = set()
@@ -258,7 +272,11 @@ def validate_snapshot(document):
     for row in payload["pendientes"]:
         if row["tipo_parte"] not in allowed or row["origen"] not in {"JNC","JRB_PST"} or row["ocurrencias"] <= 0:
             raise ValueError("PENDIENTE_INVALIDO")
-    if payload["version"]==VERSION:
+    if payload["version"] == VERSION:
+        from .contact_rules import export as export_contact_rules
+        if payload.get("reglas_contactos") != export_contact_rules():
+            raise ValueError("REGLAS_CONTACTOS_NO_COINCIDEN")
+    if payload["version"] in {"terceros-v2", VERSION}:
         normal=payload["normalizacion"]
         if not 90<=normal["umbral"]<=100 or not 0<normal["margen"]<=20:
             raise ValueError("UMBRAL_INVALIDO")

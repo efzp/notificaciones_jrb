@@ -116,6 +116,27 @@ def staging(credential):
         yield service.get_container_client(container)
 
 
+@contextmanager
+def evidence(credential):
+    from azure.storage.blob import BlobServiceClient
+    url = os.environ.get("PST_STORAGE_ACCOUNT_URL", "")
+    name = os.environ.get("PST_EVIDENCE_CONTAINER", "pst-evidencia")
+    if not re.fullmatch(r"https://[a-z0-9]{3,24}\.blob\.core\.windows\.net/?", url):
+        raise PstFailure("PST_STORAGE_NO_CONFIGURADO")
+    if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{1,61})[a-z0-9]", name) or name == os.environ.get("PST_STAGING_CONTAINER", "pst-staging"):
+        raise PstFailure("PST_EVIDENCIA_CONTENEDOR_INVALIDO")
+    try:
+        with BlobServiceClient(url, credential=credential, retry_total=3, connection_timeout=15, read_timeout=60) as service:
+            container = service.get_container_client(name)
+            if container.get_container_properties().get("public_access") is not None:
+                raise PstFailure("PST_EVIDENCIA_NO_PRIVADA")
+            yield container
+    except PstFailure:
+        raise
+    except Exception:
+        raise PstFailure("PST_EVIDENCIA_NO_DISPONIBLE") from None
+
+
 def stage_file(container, graph, request, metadata):
     from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
     from azure.core import MatchConditions

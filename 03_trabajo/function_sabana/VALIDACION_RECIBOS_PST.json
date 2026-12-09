@@ -1,0 +1,56 @@
+{
+  "fecha_despliegue_colombia": "2026-12-02",
+  "fecha_verificacion_final_colombia": "2026-12-03",
+  "version": "pst-recibos-v1",
+  "function_app": "func-jrb-sabana-dev",
+  "base_datos": "sqldb-jrb-sabana-dev",
+  "migracion_aplicada": "sql/18_recibos_pst.sql",
+  "suite_local": {"total": 177, "aprobadas": 150, "omitidas_sql_opt_in": 27, "fallidas": 0},
+  "piloto_sql_con_rollback": {
+    "mensajes_reales": 7,
+    "reportes": 5,
+    "segunda_ejecucion_sin_duplicados": true,
+    "referencia_ambigua_no_atribuida": true
+  },
+  "reproceso": {
+    "cargas_vigentes": [1, 2, 3, 5, 6],
+    "mensajes_enriquecidos": 9143,
+    "pendientes": 0,
+    "mensajes_totales_antes_y_despues": 9143,
+    "origenes_totales_antes_y_despues": 9143,
+    "cargas_totales_antes_y_despues_incluyendo_fallida_previa": 6,
+    "reportes_recuperados": 2442,
+    "reportes_duplicados": 0,
+    "entrega_con_vinculo_y_destinatario_verificados": 1445,
+    "devolucion_con_vinculo_y_destinatario_verificados": 108,
+    "avisos_lectura_sin_destinatario_verificable": 260,
+    "otros_reportes_entrega_devolucion_sin_atribucion_segura": 629,
+    "identidad_administrada_existente": true,
+    "permisos_azure_modificados": false,
+    "shared_key_habilitada": false
+  },
+  "piloto_confirmado": {
+    "originales": [7559, 7560],
+    "lectura_y_entrega_solicitadas": true,
+    "devolucion_aviso": 7555,
+    "devolucion_codigo": "5.7.7",
+    "entregas_internas_no_propagadas_a_externos": true,
+    "lectura_externa_confirmada": false
+  },
+  "vistas": ["rep.vw_eventos_recibos_pst", "rep.vw_estado_recibos_pst"],
+  "limites": [
+    "Los conteos de reportes no equivalen a mensajes originales ni notificaciones cumplidas.",
+    "Los avisos ambiguos o sin destinatario verificable no confirman eventos por tercero.",
+    "Ausencia de acuse no demuestra falta de entrega o lectura.",
+    "Esta ampliacion no implementa el cruce completo PST-Sabana por caso y rol."
+  ],
+  "evidencias_locales": [
+    "resultados/pruebas_recibos_completas_20261202.log",
+    "resultados/piloto_recibos_20261202.json",
+    "resultados/deploy_recibos_durable_20261202.log",
+    "resultados/manifest_recibos_durable_20261202.json",
+    "resultados/verificar_recibos_sql_20261202.json",
+    "resultados/estado_final_recibos_20261203.json"
+  ],
+  "commit_o_push_realizados": false
+}

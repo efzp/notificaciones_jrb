@@ -8,6 +8,8 @@ from datetime import datetime
 
 from sabana.database import SqlRepository, connect_sql
 from .domain import EXTRACTOR_VERSION, MODEL_VERSION, PstFailure
+from .receipts import RECEIPTS_VERSION
+from .bodies import BODY_VERSION
 
 IDS = {"ing.pst_contenido": "id_contenido", "ing.pst_archivo": "id_pst", "ing.pst_carga": "id_carga",
        "mail.pst_carpeta": "id_carpeta", "mail.direccion": "id_direccion", "mail.mensaje": "id_mensaje",
@@ -44,10 +46,33 @@ class PstRepository(SqlRepository):
                         tuple(values.values()))[identifier]
 
     def known(self, request):
-        return self.one("SELECT c.id_carga,c.estado FROM ing.pst_archivo a JOIN ing.pst_carga c "
+        return self.one("SELECT c.id_carga,c.estado,p.tamano_bytes,CONVERT(varchar(64),p.sha256,2) AS sha256 "
+                        "FROM ing.pst_archivo a JOIN ing.pst_contenido p ON p.id_contenido=a.id_contenido JOIN ing.pst_carga c "
                         "ON c.id_contenido=a.id_contenido WHERE a.drive_id=? AND a.item_id=? AND a.version_origen=? "
                         "AND c.version_extractor=? AND c.version_modelo=?;",
                         (request.drive_id, request.item_id, request.version_origen, EXTRACTOR_VERSION, MODEL_VERSION))
+
+    def receipt_progress(self, load_id):
+        return self.one("SELECT COUNT_BIG(*) AS recibos_total,COALESCE(SUM(CONVERT(bigint,CASE WHEN m.version_recibos=? "
+                        "THEN 0 ELSE 1 END)),0) AS recibos_pendientes FROM mail.mensaje_origen o "
+                        "JOIN mail.mensaje m ON m.id_mensaje=o.id_mensaje WHERE o.id_carga=?;", (RECEIPTS_VERSION,load_id))
+
+    def body_progress(self, load_id):
+        return self.one("SELECT COUNT_BIG(*) AS cuerpos_total,COALESCE(SUM(CONVERT(bigint,CASE WHEN b.version=? "
+                        "THEN 0 ELSE 1 END)),0) AS cuerpos_pendientes,"
+                        "COALESCE(SUM(CONVERT(bigint,CASE WHEN b.version=? AND b.estado='GUARDADO' THEN 1 ELSE 0 END)),0) AS cuerpos_guardados,"
+                        "COALESCE(SUM(CONVERT(bigint,CASE WHEN b.version=? AND b.estado<>'GUARDADO' THEN 1 ELSE 0 END)),0) AS cuerpos_con_incidencia "
+                        "FROM mail.mensaje_origen o LEFT JOIN mail.cuerpo_mensaje b ON b.id_mensaje=o.id_mensaje WHERE o.id_carga=?;",
+                        (BODY_VERSION,BODY_VERSION,BODY_VERSION,load_id))
+
+    def receipt_rows(self, load_id, count):
+        return self.all("SELECT TOP(?) o.id_mensaje,o.identificador_pst,o.indice_en_carpeta,f.ruta_indices,"
+                        "m.message_id,m.clase_mapi,m.asunto FROM mail.mensaje_origen o JOIN mail.mensaje m "
+                        "ON m.id_mensaje=o.id_mensaje JOIN mail.pst_carpeta f ON f.id_carga=o.id_carga AND f.id_carpeta=o.id_carpeta "
+                        "LEFT JOIN mail.cuerpo_mensaje b ON b.id_mensaje=m.id_mensaje "
+                        "WHERE o.id_carga=? AND (m.version_recibos IS NULL OR m.version_recibos<>? "
+                        "OR b.version IS NULL OR b.version<>?) ORDER BY o.id_origen;",
+                        (count,load_id,RECEIPTS_VERSION,BODY_VERSION))
 
     def register(self, request, metadata, staged):
         with self.transaction():
@@ -146,18 +171,112 @@ class PstRepository(SqlRepository):
         for ref in value["referencias"]:
             self.execute("INSERT mail.referencia_mensaje(id_mensaje,tipo,ordinal,valor_texto,valor_binario) VALUES(?,?,?,?,?);",
                          (message_id, ref["tipo"], ref["ordinal"], ref["texto"], ref["binario"]))
-        ordinals = {}
-        for report in value["reportes"]:
-            kind = report["tipo"]
-            ordinal = ordinals.get(kind, 0)
-            ordinals[kind] = ordinal+1
-            self.insert("mail.reporte_destinatario", dict(id_mensaje=message_id, ordinal=ordinal, **report))
+        self.receipts(message_id, value)
+        if value.get("cuerpo"):
+            self.body_batch([(message_id,value["cuerpo"])])
         return self.insert("mail.mensaje_origen", {"id_carga": load_id, "id_carpeta": folder_id,
             "identificador_pst": value["identificador"], "id_mensaje": message_id, "indice_en_carpeta": index,
             "recepcion_buzon_utc": sql_date(value["recepcion"]), "flags_mapi": value["flags"],
             "tamano_mensaje_bytes": value["tamano"], "destinatarios_reportados": None,
             "adjuntos_reportados": value["adjuntos_reportados"],
             "destinatarios_completos": value["destinatarios_completos"], "adjuntos_completos": True})
+
+    def receipts(self, message_id, value):
+        """Reenriquecimiento idempotente dentro de la transaccion del llamador."""
+        ordinals = {}
+        for report in value["reportes"]:
+            kind = report["tipo"]
+            ordinal = ordinals.get(kind, 0)
+            ordinals[kind] = ordinal+1
+            values = dict(report, fecha_reporte_utc=sql_date(report.get("fecha_reporte_utc")),
+                          version_extraccion=RECEIPTS_VERSION)
+            previous = self.one("SELECT id_reporte FROM mail.reporte_destinatario WHERE id_mensaje=? AND tipo=? AND ordinal=?;",
+                                (message_id, kind, ordinal))
+            if previous:
+                fields = [k for k in values if k != "tipo"]
+                self.execute("UPDATE mail.reporte_destinatario SET " + ",".join("["+k+"]=?" for k in fields)
+                             + " WHERE id_reporte=?;", tuple(values[k] for k in fields)+(previous["id_reporte"],))
+            else:
+                self.insert("mail.reporte_destinatario", dict(id_mensaje=message_id, ordinal=ordinal, **values))
+        self.execute("UPDATE mail.mensaje SET solicita_lectura=?,solicita_entrega=?,fuente_solicitud_lectura=?,"
+                     "fuente_solicitud_entrega=?,version_recibos=?,recibos_actualizado_utc=SYSUTCDATETIME() WHERE id_mensaje=?;",
+                     (value.get("solicita_lectura"), value.get("solicita_entrega"), value.get("fuente_solicitud_lectura"),
+                      value.get("fuente_solicitud_entrega"), RECEIPTS_VERSION, message_id))
+
+    def receipt_batch(self, values):
+        """Actualiza un lote de enriquecimiento con una sola ida a SQL."""
+        documents = []
+        for mid, value in values:
+            reports, ordinals = [], {}
+            for report in value["reportes"]:
+                kind = report["tipo"]
+                ordinal = ordinals.get(kind, 0)
+                ordinals[kind] = ordinal + 1
+                when = sql_date(report.get("fecha_reporte_utc"))
+                reports.append(dict(report, ordinal=ordinal, fecha_reporte_utc=when.isoformat() if when else None))
+            documents.append(dict(id_mensaje=mid, reportes=reports,
+                **{k:value.get(k) for k in ("solicita_lectura","solicita_entrega",
+                  "fuente_solicitud_lectura","fuente_solicitud_entrega")}))
+        self.execute('''DECLARE @data nvarchar(max)=?,@version varchar(32)=?;
+        DECLARE @m TABLE(id_mensaje int PRIMARY KEY,solicita_lectura bit,solicita_entrega bit,
+          fuente_solicitud_lectura varchar(16),fuente_solicitud_entrega varchar(16),reportes nvarchar(max));
+        INSERT @m SELECT * FROM OPENJSON(@data) WITH(id_mensaje int,solicita_lectura bit,solicita_entrega bit,
+          fuente_solicitud_lectura varchar(16),fuente_solicitud_entrega varchar(16),reportes nvarchar(max) AS JSON);
+        DECLARE @r TABLE(id_mensaje int,tipo tinyint,ordinal int,destinatario_original nvarchar(1024),
+          destinatario_final nvarchar(1024),accion varchar(64),estado varchar(64),disposicion nvarchar(512),
+          diagnostico nvarchar(2048),fecha_reporte_utc datetime2(7),evento varchar(24),fuente varchar(32),
+          destinatario_confirmado bit,codigo_razon_mapi int,codigo_diagnostico_mapi int,PRIMARY KEY(id_mensaje,tipo,ordinal));
+        INSERT @r SELECT m.id_mensaje,r.* FROM @m m CROSS APPLY OPENJSON(m.reportes) WITH(
+          tipo tinyint,ordinal int,destinatario_original nvarchar(1024),destinatario_final nvarchar(1024),
+          accion varchar(64),estado varchar(64),disposicion nvarchar(512),diagnostico nvarchar(2048),
+          fecha_reporte_utc datetime2(7),evento varchar(24),fuente varchar(32),destinatario_confirmado bit,
+          codigo_razon_mapi int,codigo_diagnostico_mapi int)r;
+        UPDATE t SET destinatario_original=s.destinatario_original,destinatario_final=s.destinatario_final,
+          accion=s.accion,estado=s.estado,disposicion=s.disposicion,diagnostico=s.diagnostico,
+          fecha_reporte_utc=s.fecha_reporte_utc,evento=s.evento,fuente=s.fuente,
+          destinatario_confirmado=s.destinatario_confirmado,codigo_razon_mapi=s.codigo_razon_mapi,
+          codigo_diagnostico_mapi=s.codigo_diagnostico_mapi,version_extraccion=@version
+        FROM mail.reporte_destinatario t JOIN @r s ON s.id_mensaje=t.id_mensaje AND s.tipo=t.tipo AND s.ordinal=t.ordinal;
+        INSERT mail.reporte_destinatario(id_mensaje,tipo,ordinal,destinatario_original,destinatario_final,accion,
+          estado,disposicion,diagnostico,fecha_reporte_utc,evento,fuente,destinatario_confirmado,
+          codigo_razon_mapi,codigo_diagnostico_mapi,version_extraccion)
+        SELECT s.*,@version FROM @r s WHERE NOT EXISTS(SELECT 1 FROM mail.reporte_destinatario t WITH(UPDLOCK,HOLDLOCK)
+          WHERE t.id_mensaje=s.id_mensaje AND t.tipo=s.tipo AND t.ordinal=s.ordinal);
+        UPDATE t SET solicita_lectura=s.solicita_lectura,solicita_entrega=s.solicita_entrega,
+          fuente_solicitud_lectura=s.fuente_solicitud_lectura,fuente_solicitud_entrega=s.fuente_solicitud_entrega,
+          version_recibos=@version,recibos_actualizado_utc=SYSUTCDATETIME()
+        FROM mail.mensaje t JOIN @m s ON s.id_mensaje=t.id_mensaje;''',
+        (json.dumps(documents,ensure_ascii=True), RECEIPTS_VERSION))
+        while self.cursor.nextset():
+            pass
+
+    def body_batch(self, values):
+        # Lista cerrada: nunca serializar texto/cuerpo completo hacia SQL.
+        fields = ("version","estado","formato","contenedor","blob","blob_etag","sha256_texto",
+                  "sha256_blob","caracteres","bytes_utf8","bytes_originales","bytes_gzip")
+        documents = [dict(id_mensaje=mid, **{k:body.get(k) for k in fields}) for mid,body in values]
+        if not documents:
+            return
+        self.execute('''DECLARE @data nvarchar(max)=?;
+        DECLARE @b TABLE(id_mensaje int PRIMARY KEY,version varchar(32),estado varchar(24),formato varchar(8),
+          contenedor varchar(63),blob nvarchar(512),blob_etag varchar(128),sha256_texto varchar(64),sha256_blob varchar(64),
+          caracteres int,bytes_utf8 int,bytes_originales int,bytes_gzip int);
+        INSERT @b SELECT * FROM OPENJSON(@data) WITH(id_mensaje int,version varchar(32),estado varchar(24),formato varchar(8),
+          contenedor varchar(63),blob nvarchar(512),blob_etag varchar(128),sha256_texto varchar(64),sha256_blob varchar(64),
+          caracteres int,bytes_utf8 int,bytes_originales int,bytes_gzip int);
+        UPDATE t SET version=s.version,estado=s.estado,formato=s.formato,contenedor=s.contenedor,blob=s.blob,
+          blob_etag=s.blob_etag,sha256_texto=CONVERT(binary(32),s.sha256_texto,2),sha256_blob=CONVERT(binary(32),s.sha256_blob,2),
+          caracteres=s.caracteres,bytes_utf8=s.bytes_utf8,bytes_originales=s.bytes_originales,bytes_gzip=s.bytes_gzip,
+          actualizado_utc=SYSUTCDATETIME()
+        FROM mail.cuerpo_mensaje t JOIN @b s ON s.id_mensaje=t.id_mensaje;
+        INSERT mail.cuerpo_mensaje(id_mensaje,version,estado,formato,contenedor,blob,blob_etag,sha256_texto,sha256_blob,
+          caracteres,bytes_utf8,bytes_originales,bytes_gzip)
+        SELECT s.id_mensaje,s.version,s.estado,s.formato,s.contenedor,s.blob,s.blob_etag,
+          CONVERT(binary(32),s.sha256_texto,2),CONVERT(binary(32),s.sha256_blob,2),s.caracteres,s.bytes_utf8,s.bytes_originales,s.bytes_gzip
+        FROM @b s WHERE NOT EXISTS(SELECT 1 FROM mail.cuerpo_mensaje t WITH(UPDLOCK,HOLDLOCK) WHERE t.id_mensaje=s.id_mensaje);''',
+        (json.dumps(documents,ensure_ascii=True),))
+        while self.cursor.nextset():
+            pass
 
     def batch(self, load_id, folder, start, entries):
         with self.transaction():
