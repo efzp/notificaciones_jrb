@@ -21,6 +21,8 @@ from canopus.functions import bp as canopus_blueprint
 app.register_functions(canopus_blueprint)
 from notificaciones.functions import bp as notificaciones_blueprint
 app.register_functions(notificaciones_blueprint)
+from cruce.functions import bp as cruce_blueprint
+app.register_functions(cruce_blueprint)
 
 
 @app.function_name(name="ConsolidarSabana")
